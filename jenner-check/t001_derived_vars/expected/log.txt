@@ -1,0 +1,70 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* sample rows standing in for the CHARLS extract, which is not part of the repo */
+3          libname charls ".";
+NOTE: Libref CHARLS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_2df2434fbde040aea232f7394013b815
+4          data charls.merged;
+5            length da014s2_11 $ 40 da010_2_s2_11 $ 2;
+6            input r1agey highbp_11 hypertension_11 bpdrug_11 sbp_11 dbp_11 da049_11 hh1atotb hh1itot da014s2_11 & da010_2_s2_11 $;
+7            datalines;
+18         ;
+19         run;
+
+NOTE: The data set CHARLS.MERGED has 10 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         data charls.merged;set charls.merged;
+22          length r1agecat $ 12;
+23          length hypertension $ 12;
+24          length BPstatus_11 $ 12;
+25          length night_11 $ 12;
+26          if da014s2_11='2 Taking Western morden medicine' then gluwestdrug_11=1;
+27          else gluwestdrug_11=0;
+28          if da010_2_s2_11='2' then cholwestdrug_11=1;
+29          else cholwestdrug_11=0;
+30          **2019.11.26增加降糖药和降脂药编码;
+31          if 30<=r1agey<=39 then r1agecat='30-40';
+32          else if 40<=r1agey<=49 then r1agecat='40-50';
+33          else if 50<=r1agey<=59 then r1agecat='50-60';
+34          else if 60<=r1agey<=69 then r1agecat='60-70';
+35          else if 70<=r1agey then r1agecat='70+';
+36          if highbp_11=1|hypertension_11=1|bpdrug_11=1 then hypertension='With Hypertension';
+37          else if highbp_11=0 & hypertension_11=0 & bpdrug_11=0 then hypertension='Without Hypertension';
+38          if sbp_11>= 140 | dbp_11 >=90 then BPstatus_11='High BP';
+39          else if sbp_11<140 & dbp_11<90 then BPstatus_11='Normal BP';
+40          if 0<da049_11<5 then night_11='< 5h';
+41          else if 5<=da049_11<6 then night_11='5-6h';
+42          else if 6<=da049_11<7 then night_11='6-7h';
+43          else if 7<=da049_11<8 then night_11='7-8h';
+44          else if 8<=da049_11 then night_11='>= 8h';
+45          if hh1atotb<=14050 then total_wealth=1;
+46         else if 14050<hh1atotb<54138 then total_wealth=2;
+47         else if 54138<=hh1atotb<=128375 then total_wealth=3;
+48         else if 128375<hh1atotb then total_wealth=4;
+49         if hh1itot<=3400 then total_income=1;
+50         else if 3400<hh1itot<15680 then total_income=2;
+51         else if 15680<=hh1itot<=37690 then total_income=3;
+52         else if 37690<hh1itot then total_income=4;
+53          run;
+
+NOTE: There were 10 observations read from the data set CHARLS.MERGED.
+NOTE: The data set CHARLS.MERGED has 10 observations and 19 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+54
+55         proc freq data=charls.merged;table r1agecat hypertension BPstatus_11 night_11 total_wealth total_income gluwestdrug_11 cholwestdrug_11;run;
+NOTE: There were 10 observations read from the data set CHARLS.MERGED.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

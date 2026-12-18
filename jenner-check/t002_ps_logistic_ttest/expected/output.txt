@@ -1,0 +1,218 @@
+                                                   The Jenner System               19:17 Friday, December 18, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                     
+
+                               Data Set                   CHARLS.HYPERTENSIVE_CLEAN1_COMP
+                               Response Variable          bpwestdrug_11                  
+                               Number of Response Levels  2                              
+                               Model                      binary logit                   
+                               Optimization Technique     Fisher's scoring               
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                   Response Profile               
+                                       Probability modeled is bpwestdrug_11='1'   
+
+                                     Ordered Value  bpwestdrug_11  Total Frequency
+                                     -------------  -------------  ---------------
+                                                 1  0                           55
+                                                 2  1                           35
+
+                                                Class Level Information               
+
+                                                                Design Variables
+                                  Class         Value                                 
+                                  ------------  --------  --------  --------  --------
+                                  raeducl       1                1         0         0
+                                                2                0         1         0
+                                                3                0         0         1
+                                                4               -1        -1        -1
+                                  r1mstath      1                1         0          
+                                                2                0         1          
+                                                3               -1        -1          
+                                  r1diabe       0                1                    
+                                                1               -1                    
+                                  r1drinkl      0                1         0          
+                                                1                0         1          
+                                                2               -1        -1          
+                                  r1smoken      0                1                    
+                                                1               -1                    
+                                  r1higov       1                1         0          
+                                                2                0         1          
+                                                3               -1        -1          
+                                  r1pubpen      0                1                    
+                                                1               -1                    
+                                  h1coresd      0                1                    
+                                                1               -1                    
+                                  total_wealth  1                1         0         0
+                                                2                0         1         0
+                                                3                0         0         1
+                                                4               -1        -1        -1
+                                  total_income  1                1         0         0
+                                                2                0         1         0
+                                                3                0         0         1
+                                                4               -1        -1        -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               122.285                   134.301
+                                  SC                124.785                   216.795
+                                  -2 Log L          120.285                    68.301
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     51.9837        32      0.0142
+                                   Score                37.1812        32      0.2426
+                                   Wald                 20.5054        32      0.9419
+
+                                              Type 3 Analysis of Effects             
+
+                                  Effect              DF  Wald Chi-Square  Pr > ChiSq
+                                  ------------  --------  ---------------  ----------
+                                  raeducl              3           9.7085      0.0212
+                                  r1mstath             2           4.8552      0.0882
+                                  r1diabe              1           1.0723      0.3004
+                                  r1drinkl             2           4.4664      0.1072
+                                  r1smoken             1           2.0440      0.1528
+                                  r1higov              2           0.9148      0.6329
+                                  r1pubpen             1           0.0087      0.9257
+                                  h1coresd             1           1.3670      0.2423
+                                  total_wealth         3           1.0789      0.7822
+                                  total_income         3           5.9711      0.1130
+                                  medical_exp1         1           0.8216      0.3647
+                                  medical_exp2         1           0.7900      0.3741
+                                  medical_use1         1           5.2578      0.0218
+                                  medical_use2         1           1.4164      0.2340
+                                  r1bmi                1           6.5036      0.0108
+                                  sbp_11               1           6.8185      0.0090
+                                  newglu_11            1           0.1008      0.7509
+                                  newtg_11             1           2.1102      0.1463
+                                  newcho_11            1           4.3142      0.0378
+                                  newhba1c_11          1           0.2050      0.6507
+                                  newcrp_11            1           0.0368      0.8479
+                                  qm002_11             1           0.0026      0.9596
+                                  r1cesd10             1           0.2429      0.6221
+
+                                       Analysis of Maximum Likelihood Estimates                        
+
+                Parameter                     DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                ------------  --------  --------  --------  --------------  ---------------  ----------
+                Intercept                      1   15.0753         13.3565           1.2739      0.2590
+                raeducl       1                1   -4.0553          1.5079           7.2326      0.0072
+                raeducl       2                1   -0.6063          0.8990           0.4550      0.5000
+                raeducl       3                1    0.7644          0.9243           0.6840      0.4082
+                r1mstath      1                1   -1.5909          0.8768           3.2917      0.0696
+                r1mstath      2                1    0.6522          0.8042           0.6578      0.4173
+                r1diabe       0                1   -0.6328          0.6111           1.0723      0.3004
+                r1drinkl      0                1    1.5025          0.7480           4.0347      0.0446
+                r1drinkl      1                1   -0.1707          0.6303           0.0734      0.7865
+                r1smoken      0                1    0.7410          0.5183           2.0440      0.1528
+                r1higov       1                1   -0.2036          0.6405           0.1010      0.7506
+                r1higov       2                1   -0.3243          0.8046           0.1625      0.6869
+                r1pubpen      0                1    0.0507          0.5443           0.0087      0.9257
+                h1coresd      0                1   -0.4723          0.4040           1.3670      0.2423
+                total_wealth  1                1   -0.7988          0.8961           0.7947      0.3727
+                total_wealth  2                1    0.0175          0.8374           0.0004      0.9833
+                total_wealth  3                1    0.3019          0.7480           0.1630      0.6864
+                total_income  1                1   -0.4859          1.0826           0.2015      0.6536
+                total_income  2                1    2.0388          0.9217           4.8926      0.0270
+                total_income  3                1   -0.4542          0.8221           0.3052      0.5806
+                medical_exp1                   1    0.3698          0.4080           0.8216      0.3647
+                medical_exp2                   1   -0.6010          0.6762           0.7900      0.3741
+                medical_use1                   1    1.9267          0.8402           5.2578      0.0218
+                medical_use2                   1   -0.5890          0.4949           1.4164      0.2340
+                r1bmi                          1   -0.5965          0.2339           6.5036      0.0108
+                sbp_11                         1    0.0909          0.0348           6.8185      0.0090
+                newglu_11                      1   -0.2265          0.7133           0.1008      0.7509
+                newtg_11                       1   -2.1958          1.5115           2.1102      0.1463
+                newcho_11                      1   -3.1234          1.5038           4.3142      0.0378
+                newhba1c_11                    1    0.6785          1.4985           0.2050      0.6507
+                newcrp_11                      1   -0.2168          1.1303           0.0368      0.8479
+                qm002_11                       1   0.00297          0.0587           0.0026      0.9596
+                r1cesd10                       1    0.0727          0.1475           0.2429      0.6221
+
+                                                 Odds Ratio Estimates                      
+
+                                                                 95% Wald Confidence Limits
+                            Effect               Point Estimate                            
+                            -------------------  --------------  ------------  ------------
+                            raeducl 1 vs 4               <0.001        <0.001         0.065
+                            raeducl 2 vs 4                0.011        <0.001         0.484
+                            raeducl 3 vs 4                0.044         0.003         0.578
+                            r1mstath 1 vs 3               0.080         0.008         0.796
+                            r1mstath 2 vs 3               0.751         0.104         5.398
+                            r1diabe 0 vs 1                0.282         0.026         3.095
+                            r1drinkl 0 vs 2              17.019         1.206       240.205
+                            r1drinkl 1 vs 2               3.193         0.331        30.803
+                            r1smoken 0 vs 1               4.402         0.577        33.571
+                            r1higov 1 vs 3                0.481         0.082         2.820
+                            r1higov 2 vs 3                0.426         0.038         4.798
+                            r1pubpen 0 vs 1               1.107         0.131         9.347
+                            h1coresd 0 vs 1               0.389         0.080         1.894
+                            total_wealth 1 vs 4           0.279         0.023         3.374
+                            total_wealth 2 vs 4           0.630         0.065         6.132
+                            total_wealth 3 vs 4           0.837         0.103         6.777
+                            total_income 1 vs 4           1.845         0.125        27.233
+                            total_income 2 vs 4          23.044         1.832       289.849
+                            total_income 3 vs 4           1.905         0.244        14.872
+                            medical_exp1                  1.447         0.651         3.220
+                            medical_exp2                  0.548         0.146         2.063
+                            medical_use1                  6.867         1.323        35.641
+                            medical_use2                  0.555         0.210         1.464
+                            r1bmi                         0.551         0.348         0.871
+                            sbp_11                        1.095         1.023         1.172
+                            newglu_11                     0.797         0.197         3.227
+                            newtg_11                      0.111         0.006         2.153
+                            newcho_11                     0.044         0.002         0.839
+                            newhba1c_11                   1.971         0.105        37.169
+                            newcrp_11                     0.805         0.088         7.378
+                            qm002_11                      1.003         0.894         1.125
+                            r1cesd10                      1.075         0.805         1.436
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      90.4  Somers' D     0.809
+                             Percent Discordant       9.6  Gamma         0.809
+                             Percent Tied             0.0  Tau-a         0.389
+                             Pairs                   1925  c             0.904
+
+                                                   The Jenner System               19:17 Friday, December 18, 2026     2
+
+                                                  The TTEST Procedure
+                                            Variable:  Predicted Probability
+
+                bpwestdrug_11  Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                -------------  -------------  --------  --------  --------  --------  --------  --------
+                0                                   55    0.1947    0.2042    0.0275  4.467E-5    0.7194
+                1                                   35    0.6940    0.2853    0.0482    0.0358    0.9993
+                Diff (1-2)     Pooled                    -0.4993    0.2388    0.0516                    
+                Diff (1-2)     Satterthwaite             -0.4993              0.0555                    
+
+                bpwestdrug_11  Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                -------------  -------------  --------  --------  --------  --------  --------  --------
+                0                               0.1947    0.1395    0.2499    0.2042    0.1719    0.2516
+                1                               0.6940    0.5960    0.7920    0.2853    0.2308    0.3738
+                Diff (1-2)     Pooled          -0.4993   -0.6019   -0.3967    0.2388    0.2082    0.2802
+                Diff (1-2)     Satterthwaite   -0.4993   -0.6105   -0.3880                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            88     -9.67    <.0001
+                                 Satterthwaite  Unequal      56.038     -8.99    <.0001
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        34        54      1.95    0.0274
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_means_wealth_income",
+  "source_file": "CHARLS.sas",
+  "source_blob_sha": "c15bb281455aab61e6ceb3e7f8ee0a4168d4f7d8",
+  "source_commit": "59c7780ef34db9e8a92f39e6d3107e1ad2ace576",
+  "notes": "PROC MEANS quantiles for household wealth and income used to set the wealth/income cut points; 80 generated sample rows."
+}

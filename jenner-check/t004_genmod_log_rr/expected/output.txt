@@ -1,0 +1,68 @@
+                                                   The Jenner System               19:17 Friday, December 18, 2026     1
+
+                                                  The GENMOD Procedure
+                                                   Model Information                
+
+                                   Item                                        Value
+                                   ------------------  -----------------------------
+                                   Data Set            CHARLS.HYPERTENSIVE_CLEAN1_PS
+                                   Distribution                             Binomial
+                                   Link Function                                 Log
+                                   Dependent Variable                     cvd_events
+
+                                         Number of Observations Read        90
+                                         Number of Observations Used        90
+
+                                                Class Level Information            
+
+                                                                  Design Variables
+                                     Class             Value                       
+                                     ----------------  --------  --------  --------
+                                     bpwestdrug_11     0                0          
+                                                       1                1          
+                                     riskstrata_11_wu  1                0         0
+                                                       2                1         0
+                                                       3                0         1
+
+                                                    Response Profile             
+
+                                       Ordered Value  cvd_events  Total Frequency
+                                       -------------  ----------  ---------------
+                                                   1  1                        39
+                                                   2  0                        51
+
+                              PROC GENMOD is modeling the probability that cvd_events='1'.
+
+                                   Analysis Of Maximum Likelihood Parameter Estimates                                 
+
+                                                               Wald 95% Confidence Limits
+  Parameter                      DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+  -------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+  Intercept                       1   -0.2359          0.2742       -0.7734        0.3016             0.74      0.3896
+  bpwestdrug_11  1                1   -0.8257          0.2375       -1.2912       -0.3601            12.08      0.0005
+  score                           1   -0.1600          0.5330       -1.2046        0.8847             0.09      0.7641
+  Scale                           0    1.0000          0.0000        1.0000        1.0000                             
+
+                                       Note: The scale parameter was held fixed.
+
+                                         Criteria For Assessing Goodness Of Fit        
+
+                                 Criterion                       DF     Value  Value/DF
+                                 ------------------------  --------  --------  --------
+                                 Deviance                        87  109.7000    1.2609
+                                 Scaled Deviance                 87  109.7000    1.2609
+                                 Pearson Chi-Square              87   89.7954    1.0321
+                                 Scaled Pearson X2               87   89.7954    1.0321
+                                 Log Likelihood                      -54.8500          
+                                 Full Log Likelihood                 -54.8500          
+                                 AIC (smaller is better)             115.7000          
+                                 AICC (smaller is better)            115.9791          
+                                 BIC (smaller is better)             123.1994          
+
+                                                                                           Contrast Estimate Results                                                                                           
+
+                                                                                            Mean Confidence Limits                                             L'Beta Confidence Limits
+Label                                                                        Mean Estimate       Lower       Upper  L'Beta Estimate  Standard Error     Alpha        Lower        Upper  Chi-Square  Pr > ChiSq
+---------------------------------------------------------------------------  -------------  ----------  ----------  ---------------  --------------  --------  -----------  -----------  ----------  ----------
+Results of heartdisease_incidence comparisons RR （未涉及亚组）                            0.4379      0.2749      0.6976          -0.8257          0.2375      0.05      -1.2912      -0.3601       12.08      0.0005
+Exp(Results of heartdisease_incidence comparisons RR （未涉及亚组）)                                                                0.4379          0.1040      0.05       0.2749       0.6976                        
