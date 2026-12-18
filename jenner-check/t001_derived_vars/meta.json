@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_derived_vars",
+  "source_file": "CHARLS.sas",
+  "source_blob_sha": "c15bb281455aab61e6ceb3e7f8ee0a4168d4f7d8",
+  "source_commit": "59c7780ef34db9e8a92f39e6d3107e1ad2ace576",
+  "notes": "Derived categorical variables (age band, hypertension, BP status, sleep, wealth, income) from the charls.merged DATA step plus PROC FREQ; 10 generated sample rows replace the CHARLS extract."
+}

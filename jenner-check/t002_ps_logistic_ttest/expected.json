@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T19:17:17.038323Z",
+  "_captured_run_id": "r_f4bb9f986b9e4e60a93efa7f1b6ddb2e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1_COMP has 90 observations and 24 variables.",
+    "NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1_PS_SUB has 90 observations and 26 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

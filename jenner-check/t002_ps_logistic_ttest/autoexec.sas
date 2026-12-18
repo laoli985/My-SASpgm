@@ -1,0 +1,33 @@
+options obs=100; /* cap input rows for the captured run */
+/* generated sample rows standing in for the CHARLS extract, which is not part of the repo */
+libname charls ".";
+data charls.hypertensive_clean1_comp;
+  do i=1 to 90;
+    raeducl=1+floor(4*abs(sin(i*2.71)));
+    r1mstath=1+floor(3*abs(sin(i*1.37)));
+    r1diabe=(abs(sin(i*4.11))<0.3);
+    r1drinkl=floor(3*abs(sin(i*3.31)));
+    r1smoken=(abs(sin(i*5.13))<0.4);
+    r1higov=1+floor(3*abs(sin(i*0.93)));
+    r1pubpen=(abs(sin(i*6.17))<0.35);
+    h1coresd=(abs(sin(i*7.19))<0.5);
+    total_wealth=1+floor(4*abs(sin(i*8.23)));
+    total_income=1+floor(4*abs(sin(i*9.29)));
+    medical_exp1=sin(i*1.3)*1.2;
+    medical_exp2=cos(i*0.7);
+    medical_use1=sin(i*0.9)*1.1;
+    medical_use2=cos(i*2.1);
+    r1bmi=23+3*sin(i*0.37)+cos(i*1.9);
+    sbp_11=135+18*sin(i*0.53)+6*cos(i*1.1);
+    newglu_11=5.5+0.8*cos(i*0.61);
+    newtg_11=1.6+0.5*sin(i*1.7);
+    newcho_11=4.8+0.7*sin(i*0.83);
+    newhba1c_11=5.7+0.4*cos(i*1.37);
+    newcrp_11=1.5+1.2*abs(sin(i*0.29));
+    qm002_11=80+10*sin(i*0.19);
+    r1cesd10=8+4*cos(i*0.47)+2*sin(i*2.3);
+    bpwestdrug_11=(0.8*sin(i*0.77)+0.5*(r1diabe)+0.02*(sbp_11-135)+0.4*cos(i*3.1) > 0.35);
+    output;
+  end;
+  drop i;
+run;

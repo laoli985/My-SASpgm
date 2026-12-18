@@ -1,0 +1,66 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* generated sample rows standing in for the CHARLS extract, which is not part of the repo */
+3          libname charls ".";
+NOTE: Libref CHARLS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_f4bb9f986b9e4e60a93efa7f1b6ddb2e
+4          data charls.hypertensive_clean1_comp;
+5            do i=1 to 90;
+6              raeducl=1+floor(4*abs(sin(i*2.71)));
+7              r1mstath=1+floor(3*abs(sin(i*1.37)));
+8              r1diabe=(abs(sin(i*4.11))<0.3);
+9              r1drinkl=floor(3*abs(sin(i*3.31)));
+10             r1smoken=(abs(sin(i*5.13))<0.4);
+11             r1higov=1+floor(3*abs(sin(i*0.93)));
+12             r1pubpen=(abs(sin(i*6.17))<0.35);
+13             h1coresd=(abs(sin(i*7.19))<0.5);
+14             total_wealth=1+floor(4*abs(sin(i*8.23)));
+15             total_income=1+floor(4*abs(sin(i*9.29)));
+16             medical_exp1=sin(i*1.3)*1.2;
+17             medical_exp2=cos(i*0.7);
+18             medical_use1=sin(i*0.9)*1.1;
+19             medical_use2=cos(i*2.1);
+20             r1bmi=23+3*sin(i*0.37)+cos(i*1.9);
+21             sbp_11=135+18*sin(i*0.53)+6*cos(i*1.1);
+22             newglu_11=5.5+0.8*cos(i*0.61);
+23             newtg_11=1.6+0.5*sin(i*1.7);
+24             newcho_11=4.8+0.7*sin(i*0.83);
+25             newhba1c_11=5.7+0.4*cos(i*1.37);
+26             newcrp_11=1.5+1.2*abs(sin(i*0.29));
+27             qm002_11=80+10*sin(i*0.19);
+28             r1cesd10=8+4*cos(i*0.47)+2*sin(i*2.3);
+29             bpwestdrug_11=(0.8*sin(i*0.77)+0.5*(r1diabe)+0.02*(sbp_11-135)+0.4*cos(i*3.1) > 0.35);
+30             output;
+31           end;
+32           drop i;
+33         run;
+
+NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1_COMP has 90 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         proc logistic data=charls.hypertensive_clean1_comp;
+36             class  raeducl r1mstath  r1diabe  r1drinkl r1smoken r1higov  r1pubpen h1coresd total_wealth total_income;
+37             model bpwestdrug_11(event='1')= raeducl r1mstath  r1diabe  r1drinkl r1smoken r1higov  r1pubpen h1coresd total_wealth total_income
+38             medical_exp1 medical_exp2 medical_use1 medical_use2 r1bmi sbp_11 newglu_11 newtg_11 newcho_11 newhba1c_11 newcrp_11 qm002_11 r1cesd10;
+39         	*新添加了腰围和C-反应蛋白协变量;
+40             *2019.11.21,增加r1cesd10:基线抑郁得分情况;
+41         	output out=charls.hypertensive_clean1_ps_sub predicted=score;
+42         run;
+NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1_PS_SUB has 90 observations and 26 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+43
+44         proc ttest data=charls.hypertensive_clean1_ps_sub;class bpwestdrug_11;var score;run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.30 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ps_logistic_ttest",
+  "source_file": "CHARLS.sas",
+  "source_blob_sha": "c15bb281455aab61e6ceb3e7f8ee0a4168d4f7d8",
+  "source_commit": "59c7780ef34db9e8a92f39e6d3107e1ad2ace576",
+  "notes": "Propensity-score PROC LOGISTIC (class covariates, output predicted=score) then PROC TTEST on the score; 90 generated sample rows replace charls.hypertensive_clean1_comp; output dataset renamed in the TTEST line to match the LOGISTIC output."
+}

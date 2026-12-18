@@ -1,0 +1,42 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* generated sample rows standing in for the CHARLS extract, which is not part of the repo */
+3          libname charls ".";
+NOTE: Libref CHARLS was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_77ff0ab07a1d4ee288fa493c810627b3
+4          data charls.hypertensive_clean1;
+5            do i=1 to 80;
+6              r1oophos1y=round(abs(sin(i*0.7))*3000*(1+abs(cos(i*0.3))));
+7              r1tothos1y=round(r1oophos1y*(1.5+abs(sin(i*1.9))));
+8              r1oopdoc1m=round(abs(cos(i*0.9))*200*(1+abs(sin(i*0.2))));
+9              r1totdoc1m=round(r1oopdoc1m*(1.2+abs(cos(i*2.3))));
+10             output;
+11           end;
+12           drop i;
+13         run;
+
+NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1 has 80 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+14
+15         proc univariate data=charls.hypertensive_clean1;var r1oophos1y r1tothos1y  r1oopdoc1m r1totdoc1m;run;
+NOTE: There were 80 observations read from the data set CHARLS.HYPERTENSIVE_CLEAN1.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17         proc princomp data=charls.hypertensive_clean1 out=charls.hypertensive_clean1_comp std  prefix=medical_exp noprint;
+18         var r1oophos1y r1tothos1y  r1oopdoc1m r1totdoc1m;
+19         run;
+NOTE: The data set CHARLS.HYPERTENSIVE_CLEAN1_COMP has 80 observations and 8 variables.
+NOTE: PROCEDURE PRINCOMP used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

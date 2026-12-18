@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_genmod_log_rr",
+  "source_file": "CHARLS.sas",
+  "source_blob_sha": "c15bb281455aab61e6ceb3e7f8ee0a4168d4f7d8",
+  "source_commit": "59c7780ef34db9e8a92f39e6d3107e1ad2ace576",
+  "notes": "cvd_events DATA step plus PROC GENMOD (binomial, log link, ESTIMATE ... exp) for an adjusted risk ratio; 90 generated sample rows."
+}

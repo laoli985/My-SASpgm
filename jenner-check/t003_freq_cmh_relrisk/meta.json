@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_freq_cmh_relrisk",
+  "source_file": "CHARLS.sas",
+  "source_blob_sha": "c15bb281455aab61e6ceb3e7f8ee0a4168d4f7d8",
+  "source_commit": "59c7780ef34db9e8a92f39e6d3107e1ad2ace576",
+  "notes": "cvd_events DATA step plus PROC FREQ relrisk and stratified cmh relrisk tables; 90 generated sample rows replace charls.hypertensive_clean1_ps; ODS RTF destinations omitted."
+}
